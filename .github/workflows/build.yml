@@ -6,7 +6,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Unzip project
-        run: unzip -o status-saver-source.zip
+        run: |
+          unzip -o "*.zip"
+          if [ -d "Pixel8a_StatusSaver" ]; then cp -r Pixel8a_StatusSaver/* .; fi
       - uses: actions/setup-java@v4
         with:
           java-version: '17'
